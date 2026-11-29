@@ -1,5 +1,5 @@
 {
-  "version": "2026-11-29T20:37:21.739Z",
+  "version": "2026-11-29T21:03:43.847Z",
   "sections": [
     {
       "id": 1,
@@ -317,6 +317,17 @@
       "image": "/uploads/1795927144276_dw8qij6cmur.jpeg",
       "order": 1795927144278,
       "created_at": "2026-11-29 04:39:04"
+    },
+    {
+      "id": 29,
+      "name": "Churros",
+      "desc": "Puro látex",
+      "price": "1000",
+      "section_slug": "postres",
+      "rating": "5.1",
+      "image": "/uploads/1795986205434_yj1k28y1rjq.png",
+      "order": 1795986205446,
+      "created_at": "2026-11-29 21:03:25"
     }
   ]
 }
