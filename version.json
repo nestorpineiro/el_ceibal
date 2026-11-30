@@ -1,6 +1,6 @@
 {
-  "versionCode": 11,
-  "versionName": "1.4.5",
+  "versionCode": 13,
+  "versionName": "1.4.7 (prueba)",
   "apk": "El_Ceibal_Cliente.apk",
-  "notas": "Versión a la vista junto al nombre. Verificación de la versión publicada al abrir: si hay una nueva, la app pide actualizar antes de mostrar el menú."
+  "notas": "Prueba temporal del bloqueo."
 }
