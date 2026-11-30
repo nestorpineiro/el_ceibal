@@ -1,6 +1,6 @@
 {
-  "versionCode": 8,
-  "versionName": "1.4.2",
+  "versionCode": 9,
+  "versionName": "1.4.3",
   "apk": "El_Ceibal_Cliente.apk",
-  "notas": "Interfaz más compacta: hero más bajo, secciones de 24 px, tarjetas más chicas y grilla de 3/4/5 columnas según el ancho. Sigue sin instalar otras apps: sólo INTERNET."
+  "notas": "Corrige el mapa: usa la URL oficial de Google Maps y lo abre con un puente nativo. Mantiene la interfaz compacta y sólo pide INTERNET."
 }
