@@ -1,6 +1,6 @@
 {
-  "versionCode": 10,
-  "versionName": "1.4.4",
+  "versionCode": 12,
+  "versionName": "1.4.6 (prueba)",
   "apk": "El_Ceibal_Cliente.apk",
-  "notas": "Mapa estático de OpenStreetMap con marcador y enlace a OSM. Botón Salir de la aplicación en el menú hamburguesa. Interfaz compacta; sólo INTERNET."
+  "notas": "Versión de prueba para verificar el bloqueo."
 }
