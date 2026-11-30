@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "1.4.1",
+  "versionCode": 8,
+  "versionName": "1.4.2",
   "apk": "El_Ceibal_Cliente.apk",
-  "notas": "La app ya no instala otras apps. Si hay una versión nueva, avisa y abre el navegador para descargarla e instalarla. La carta, el carrito y la firma siguen igual."
+  "notas": "Interfaz más compacta: hero más bajo, secciones de 24 px, tarjetas más chicas y grilla de 3/4/5 columnas según el ancho. Sigue sin instalar otras apps: sólo INTERNET."
 }
