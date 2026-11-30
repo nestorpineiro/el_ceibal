@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
+  "versionCode": 3,
+  "versionName": "1.2",
   "apk": "El_Ceibal_Cliente.apk",
-  "notas": "Aviso automático de nuevas versiones."
+  "notas": "La carta y las fotos se bajan de GitHub; el APK no lleva imágenes adentro."
 }
