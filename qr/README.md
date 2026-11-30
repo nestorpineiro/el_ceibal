@@ -12,7 +12,7 @@ teléfono del dueño.
 | App Android | `qr-app.svg` / `.png` | <https://github.com/nestorpineiro/el_ceibal/releases/latest/download/El_Ceibal_Cliente.apk> | Descargar el menú con carrito y pedido firmado |
 | WhatsApp | `qr-whatsapp.svg` / `.png` | <https://wa.me/541160119516> | Abrir el chat del local |
 | Teléfono | `qr-telefono.svg` / `.png` | `tel:+541160119516` | Llamar al local |
-| Mapa | `qr-mapa.svg` / `.png` | <https://maps.google.com/?q=Mario+Bravo+412,+Almagro,+CABA> | Cómo llegar |
+| Mapa | `qr-mapa.svg` / `.png` | <https://www.openstreetmap.org/?mlat=-34.6052461&mlon=-58.4171009#map=18/-34.6052461/-58.4171009> | Cómo llegar (OpenStreetMap) |
 | Pago | `qr-pago.svg` / `.png` | <https://nestorpineiro.github.io/el_ceibal/pago.html> | Alias **PALPA55**, titular **El Ceibal** y pasos |
 | Privacidad | `qr-privacidad.svg` / `.png` | <https://nestorpineiro.github.io/el_ceibal/privacidad.html> | Aviso de privacidad y derechos |
 | Catálogo WhatsApp | `qr-catalogo.svg` / `.png` | <https://wa.me/c/541160119516> | Opcional: sólo si el catálogo está cargado en WhatsApp Business |

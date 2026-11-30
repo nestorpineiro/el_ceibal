@@ -64,6 +64,8 @@
     .local strong{color:var(--text)}
     .local .fila{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
     .horario{display:inline-flex;align-items:center;gap:8px;background:var(--green-dark);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:.92rem;margin:8px 0}
+    .map-placeholder{margin:12px 0;height:170px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#8f7a5c,#6f5a3f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+    .map-placeholder img{width:100%;height:100%;object-fit:cover;display:block}
     .contacto{display:grid;grid-template-columns:1fr;gap:12px;max-width:460px;margin:0 auto}
     .contacto .caja{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:16px 14px;text-align:center}
     .contacto h3{font-family:var(--font-display);color:var(--green-dark);margin:0 0 4px}
@@ -140,10 +142,13 @@
             <div class="local">
                 <h2>Almagro · Capital Federal</h2>
                 <p><strong id="local-direccion">Mario Bravo 412</strong>, <span id="local-barrio">CABA</span></p>
+                <div class="map-placeholder">
+                    <img src="imagenes/mapa-local.jpg" alt="Mapa de OpenStreetMap del local" loading="lazy">
+                </div>
                 <div class="horario">🕒 <span id="local-horario">Miércoles a lunes · 12:00 a 16:00 y 20:00 a 23:00</span></div>
                 <p id="local-cerrado">Martes cerrado</p>
                 <div class="fila">
-                    <a class="btn btn--claro" id="local-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Mario+Bravo+412%2C+Almagro%2C+CABA" target="_blank" rel="noopener">Abrir mapa</a>
+                    <a class="btn btn--claro" id="local-mapa" href="https://www.openstreetmap.org/?mlat=-34.6052461&amp;mlon=-58.4171009#map=18/-34.6052461/-58.4171009" target="_blank" rel="noopener">Abrir mapa</a>
                     <a class="btn btn--claro" href="pago.html">Cómo pagar</a>
                     <a class="btn btn--verde" id="wa-local" href="https://wa.me/541160119516?text=Hola!%20Quiero%20hacer%20un%20pedido%20en%20El%20Ceibal." target="_blank" rel="noopener">Pedir por WhatsApp</a>
                 </div>
@@ -247,9 +252,8 @@
         const tel = telefono();
         const telEl = document.getElementById("contacto-tel");
         if (telEl) { telEl.textContent = tel; telEl.href = "tel:" + tel.replace(/[^0-9+]/g, ""); }
-        const consulta = encodeURIComponent(local.mapa || [local.direccion, local.barrio].filter(Boolean).join(", ") || "Mario Bravo 412, Almagro, CABA");
         const mapa = document.getElementById("local-mapa");
-        if (mapa) mapa.href = "https://www.google.com/maps/search/?api=1&query=" + consulta;
+        if (mapa) mapa.href = "https://www.openstreetmap.org/?mlat=-34.6052461&mlon=-58.4171009#map=18/-34.6052461/-58.4171009";
         const mensaje = "Hola! Quiero hacer un pedido en El Ceibal.";
         ["wa-header", "wa-hero", "wa-local", "wa-contacto"].forEach(id => {
             const el = document.getElementById(id);
