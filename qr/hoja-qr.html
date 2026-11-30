@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1f3a2b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>El Ceibal · QRs para clientes</title>
+<style>
+    :root{--bg:#faf6ef;--surface:#fff;--surface-2:#f4ecdd;--text:#2a1a0f;--muted:#6b5340;--accent:#b63e2a;--green:#3f6a4a;--green-dark:#1f3a2b;--gold:#b88b4a;--gold-dark:#8f6a33;--border:#e6d9c2;--shadow:0 8px 24px rgba(44,27,15,.10);--font-display:Georgia,'Times New Roman',serif;--font-body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.45}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .hoja{max-width:1040px;margin:0 auto;padding:22px 18px 32px}
+    .cabecera{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:3px solid var(--gold);padding-bottom:12px;margin-bottom:14px}
+    .marca strong{display:block;font-family:var(--font-display);font-size:1.8rem;color:var(--green-dark);letter-spacing:.5px}
+    .marca span{display:block;color:var(--muted);font-size:.9rem}
+    .cabecera .acciones{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:999px;font-weight:700;font-size:.86rem;color:#fff;background:var(--green);border:2px solid transparent;cursor:pointer;min-height:40px}
+    .btn:hover{background:var(--green-dark)}
+    .btn--claro{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+    .btn--claro:hover{background:var(--surface);border-color:var(--gold)}
+    .nota{background:#fdf8ee;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:11px 14px;font-size:.86rem;color:var(--muted);margin:10px 0 16px}
+    .nota strong{color:var(--text)}
+    .alerta{background:#fde8e8;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:11px 14px;font-size:.86rem;color:#7a1a1a;margin:10px 0 16px}
+    .alerta strong{color:#5c1010}
+    .grilla{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .qr{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;text-align:center;break-inside:avoid}
+    .qr h2{font-family:var(--font-display);font-size:1.05rem;color:var(--green-dark);margin:0 0 2px}
+    .qr p{font-size:.78rem;color:var(--muted);margin:0 0 8px;min-height:2.3em}
+    .qr img{width:100%;max-width:190px;height:auto;margin:2px auto 6px}
+    .qr .url{font-size:.62rem;color:var(--muted);word-break:break-all;line-height:1.25;margin-top:2px}
+    .qr .etiqueta{display:inline-block;font-size:.62rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;background:var(--surface-2);color:var(--gold-dark);border-radius:999px;padding:3px 8px;margin-bottom:6px}
+    .qr--grande img{max-width:225px}
+    .qr--opcional{border-style:dashed;box-shadow:none;background:#fcfaf6}
+    .pie{margin-top:18px;padding-top:12px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.75em;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+    @media(min-width:900px){.grilla{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:640px){.grilla{grid-template-columns:1fr}.cabecera{flex-direction:column}.qr img{max-width:230px}}
+    @media print{
+        @page{size:A4;margin:9mm}
+        body{background:#fff}
+        .hoja{max-width:none;padding:0}
+        .acciones,.no-imprimir{display:none!important}
+        .cabecera{margin-bottom:6mm;padding-bottom:3mm}
+        .nota,.alerta{font-size:7.5pt;margin:2mm 0 3mm;padding:2mm 3mm}
+        .grilla{grid-template-columns:repeat(2,1fr);gap:3mm}
+        .qr{box-shadow:none;border:1px solid #ccc;border-radius:3mm;padding:2.5mm;page-break-inside:avoid;break-inside:avoid}
+        .qr h2{font-size:9.5pt}
+        .qr p{font-size:7pt;min-height:0;margin-bottom:1.5mm}
+        .qr img{max-width:46mm;margin-bottom:1.5mm}
+        .qr--grande img{max-width:50mm}
+        .qr .url{font-size:5.5pt}
+        .pie{font-size:6.5pt;margin-top:3mm;padding-top:2mm}
+    }
+</style>
+</head>
+<body>
+<div class="hoja">
+    <header class="cabecera">
+        <div class="marca">
+            <strong>EL CEIBAL</strong>
+            <span>QRs para clientes · carta, app, pedidos y pagos</span>
+        </div>
+        <div class="acciones no-imprimir">
+            <button class="btn" type="button" onclick="window.print()">Imprimir hoja</button>
+            <a class="btn btn--claro" href="../index.html">Ver la carta</a>
+        </div>
+    </header>
+
+    <div class="nota">
+        <strong>Cómo usarlos:</strong> imprimí esta hoja en A4, sin escalar, y ponela en el mostrador,
+        en las bolsas de entrega o compartila por WhatsApp. Los QRs no vencen.
+        <strong>El APK del backend NO se comparte:</strong> se instala sólo en el teléfono del dueño.
+    </div>
+
+    <div class="grilla">
+        <article class="qr qr--grande">
+            <span class="etiqueta">Carta</span>
+            <h2>Ver la carta</h2>
+            <p>La carta web, sin instalar nada. Se actualiza con el menú del local.</p>
+            <img src="qr-carta.svg" alt="QR para ver la carta web">
+            <div class="url">https://nestorpineiro.github.io/el_ceibal/</div>
+        </article>
+
+        <article class="qr qr--grande">
+            <span class="etiqueta">App Android</span>
+            <h2>Instalar la app</h2>
+            <p>Carrito, pedido firmado, transferencia y comprobante. Sólo Android.</p>
+            <img src="qr-app.svg" alt="QR para descargar la app del cliente">
+            <div class="url">https://github.com/nestorpineiro/el_ceibal/releases/latest/download/El_Ceibal_Cliente.apk</div>
+        </article>
+
+        <article class="qr">
+            <span class="etiqueta">WhatsApp</span>
+            <h2>Pedir por WhatsApp</h2>
+            <p>Abre el chat del local con el número correcto.</p>
+            <img src="qr-whatsapp.svg" alt="QR para abrir WhatsApp">
+            <div class="url">https://wa.me/541160119516</div>
+        </article>
+
+        <article class="qr">
+            <span class="etiqueta">Pago</span>
+            <h2>Cómo pagar</h2>
+            <p>Alias <strong>PALPA55</strong>, titular <strong>El Ceibal</strong> y pasos para transferir.</p>
+            <img src="qr-pago.svg" alt="QR para ver cómo pagar">
+            <div class="url">https://nestorpineiro.github.io/el_ceibal/pago.html</div>
+        </article>
+
+        <article class="qr">
+            <span class="etiqueta">Ubicación</span>
+            <h2>Cómo llegar</h2>
+            <p>Mario Bravo 412, Almagro, CABA. Abre la app de mapas.</p>
+            <img src="qr-mapa.svg" alt="QR para abrir el mapa del local">
+            <div class="url">https://maps.google.com/?q=Mario+Bravo+412,+Almagro,+CABA</div>
+        </article>
+
+        <article class="qr">
+            <span class="etiqueta">Teléfono</span>
+            <h2>Llamar al local</h2>
+            <p>+54 11 6011-9516. Abre el marcador del teléfono.</p>
+            <img src="qr-telefono.svg" alt="QR para llamar al local">
+            <div class="url">tel:+541160119516</div>
+        </article>
+
+        <article class="qr">
+            <span class="etiqueta">Privacidad</span>
+            <h2>Aviso de privacidad</h2>
+            <p>Qué datos se usan, para qué y cómo pedir la baja o el borrado.</p>
+            <img src="qr-privacidad.svg" alt="QR para ver el aviso de privacidad">
+            <div class="url">https://nestorpineiro.github.io/el_ceibal/privacidad.html</div>
+        </article>
+
+        <article class="qr qr--opcional">
+            <span class="etiqueta">Opcional</span>
+            <h2>Catálogo de WhatsApp</h2>
+            <p>Sólo funciona si el dueño cargó el catálogo en WhatsApp Business.</p>
+            <img src="qr-catalogo.svg" alt="QR para abrir el catálogo de WhatsApp">
+            <div class="url">https://wa.me/c/541160119516</div>
+        </article>
+    </div>
+
+    <div class="nota">
+        <strong>Opcionales que puedo agregar si me pasás los datos:</strong>
+        Instagram, Facebook, reseña de Google, WiFi para clientes y un QR con el alias
+        <code>PALPA55</code> en texto (para copiar, no para pagar). También puedo hacer
+        una versión con el logo del local o una hoja tamaño sticker.
+    </div>
+
+    <div class="pie">
+        <span>El Ceibal · Empanadas criollas y pizzas artesanales desde 1982 · Mario Bravo 412, Almagro, CABA</span>
+        <span>QRs generados el 30 de noviembre de 2026 · <span class="no-imprimir"><a href="../privacidad.html">Privacidad</a> · <a href="../pago.html">Pago</a></span></span>
+    </div>
+</div>
+</body>
+</html>
