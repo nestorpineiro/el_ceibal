@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "1.4.3",
+  "versionCode": 10,
+  "versionName": "1.4.4",
   "apk": "El_Ceibal_Cliente.apk",
-  "notas": "Corrige el mapa: usa la URL oficial de Google Maps y lo abre con un puente nativo. Mantiene la interfaz compacta y sólo pide INTERNET."
+  "notas": "Mapa estático de OpenStreetMap con marcador y enlace a OSM. Botón Salir de la aplicación en el menú hamburguesa. Interfaz compacta; sólo INTERNET."
 }
