@@ -1,6 +1,6 @@
 {
-  "versionCode": 4,
-  "versionName": "1.3",
+  "versionCode": 5,
+  "versionName": "1.3.1",
   "apk": "El_Ceibal_Cliente.apk",
-  "notas": "La carta y las fotos se bajan de GitHub; el APK no lleva imágenes. Sin Google Fonts ni Cloudflare; los datos del local salen de products.json y la carta se refresca cada 30 minutos."
+  "notas": "La carta y las fotos se bajan de GitHub; el APK no lleva imágenes. Sin Google Fonts ni Cloudflare; los datos del local salen de products.json y la carta se refresca cada 30 minutos. Mejora la compatibilidad del instalador y del selector de archivos."
 }
