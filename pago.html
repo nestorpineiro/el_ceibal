@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1f3a2b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Cómo pagar un pedido de El Ceibal por transferencia a Mercado Pago. Alias PALPA55, titular El Ceibal.">
+<title>El Ceibal · Cómo pagar</title>
+<style>
+    :root{--bg:#faf6ef;--surface:#fff;--surface-2:#f4ecdd;--text:#2a1a0f;--muted:#6b5340;--accent:#b63e2a;--accent-dark:#8f2f1f;--green:#3f6a4a;--green-dark:#1f3a2b;--gold:#b88b4a;--gold-dark:#8f6a33;--border:#e6d9c2;--shadow:0 8px 24px rgba(44,27,15,.10);--font-display:Georgia,'Times New Roman',serif;--font-body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:100%;max-width:760px;margin:0 auto;padding:0 18px}
+    .header{background:var(--green-dark);color:#fff;padding:10px 0}
+    .header .container{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .marca{display:flex;flex-direction:column;line-height:1.1}
+    .marca strong{font-family:var(--font-display);font-size:1.3rem;letter-spacing:.5px}
+    .marca span{font-size:.66rem;color:#ffc857;letter-spacing:.8px;text-transform:uppercase;margin-top:2px}
+    .volver{font-size:.85rem;color:#ffcf8d;font-weight:600}
+    .volver:hover{color:#fff}
+    main{padding:24px 0 36px}
+    h1{font-family:var(--font-display);font-size:clamp(1.8rem,6vw,2.4rem);color:var(--green-dark);margin:0 0 6px}
+    .bajada{color:var(--muted);margin:0 0 20px;font-size:1rem}
+    .tarjeta{background:var(--surface);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:20px 18px;margin:14px 0}
+    .alias{text-align:center}
+    .alias .etiqueta{font-size:.75rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+    .alias .valor{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(2rem,9vw,3rem);font-weight:900;letter-spacing:2px;color:var(--accent);margin:6px 0 2px;word-break:break-all}
+    .alias .titular{color:var(--text);font-weight:700;margin:0 0 2px}
+    .alias .medio{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:.95rem;color:#fff;background:var(--accent);border:2px solid transparent;min-height:46px;cursor:pointer;text-align:center}
+    .btn:hover{background:var(--accent-dark)}
+    .btn--verde{background:var(--green)}
+    .btn--verde:hover{background:var(--green-dark)}
+    .btn--claro{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+    .btn--claro:hover{background:var(--surface);border-color:var(--gold)}
+    .acciones{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+    h2{font-family:var(--font-display);color:var(--green-dark);font-size:1.3rem;margin:0 0 10px}
+    ol,.pasos{margin:0;padding-left:22px}
+    .pasos li{margin:8px 0}
+    .pasos strong{color:var(--text)}
+    .aviso{background:#fdf8ee;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:12px 14px;font-size:.9rem;color:var(--muted);margin:14px 0}
+    .aviso strong{color:var(--text)}
+    .alerta{background:#fde8e8;border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 14px;font-size:.9rem;color:#7a1a1a;margin:14px 0}
+    .alerta strong{color:#5c1010}
+    .mini{font-size:.82rem;color:var(--muted)}
+    .copiado{color:var(--green-dark);font-weight:700;font-size:.86rem;min-height:1.2em;margin-top:8px}
+    .footer{background:var(--green-dark);color:#e5d7c0;padding:20px 0;font-size:.82rem}
+    .footer .container{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+    .footer a{color:#ffcf8d}
+    .footer a:hover{color:#fff}
+    @media print{.header,.footer,.acciones,.no-imprimir{display:none!important}body{background:#fff}.tarjeta{box-shadow:none}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="header">
+    <div class="container">
+        <div class="marca"><strong>EL CEIBAL</strong><span>Cómo pagar</span></div>
+        <a class="volver" href="index.html">← Volver a la carta</a>
+    </div>
+</header>
+
+<main class="container">
+    <h1>Cómo pagar tu pedido</h1>
+    <p class="bajada">Transferencia por Mercado Pago. El pedido se prepara cuando el local verifica la acreditación.</p>
+
+    <section class="tarjeta alias">
+        <div class="etiqueta">Alias para transferir</div>
+        <div class="valor" id="alias">PALPA55</div>
+        <p class="titular">Titular: <strong>El Ceibal</strong></p>
+        <p class="medio">Mercado Pago</p>
+        <div class="acciones no-imprimir">
+            <button class="btn" type="button" onclick="copiarAlias()">Copiar alias</button>
+            <a class="btn btn--verde" href="https://wa.me/541160119516?text=Hola!%20Quiero%20hacer%20un%20pedido%20en%20El%20Ceibal." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+        <p class="copiado" id="copiado"></p>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Paso a paso</h2>
+        <ol class="pasos">
+            <li><strong>Armá el pedido</strong> en la app del menú o por WhatsApp. La app te da un <strong>código</strong> (por ejemplo <code>EC-20261130-7K3F</code>).</li>
+            <li><strong>Transferí el monto</strong> al alias <strong>PALPA55</strong>, titular <strong>El Ceibal</strong>, desde tu banco o Mercado Pago.</li>
+            <li>Si tu banco te pide un <strong>concepto</strong>, poné el <strong>código del pedido</strong>. Si no te lo pide, no hace falta.</li>
+            <li><strong>Mandá el comprobante</strong> (foto o PDF) por el mismo chat de WhatsApp del pedido.</li>
+            <li><strong>Esperá la confirmación</strong> del local. El pedido se prepara cuando la transferencia está acreditada.</li>
+        </ol>
+        <div class="mini">Si el local pidió una seña, transferí sólo la seña; el saldo se paga al retirar o recibir.</div>
+    </section>
+
+    <section class="tarjeta">
+        <h2>Importante</h2>
+        <div class="alerta">
+            <strong>El único alias es PALPA55.</strong> Si alguien te pide otro alias, datos de tarjeta, CVV, clave bancaria o códigos de seguridad, <strong>no transfieras</strong> y avisá al local.
+        </div>
+        <div class="aviso">
+            <strong>Verificá el destinatario</strong> en tu app bancaria antes de confirmar. El comprobante es una pista, no la acreditación: la única prueba es que el dinero llegue a la cuenta.
+        </div>
+        <div class="mini">El Ceibal no te va a pedir datos de tarjeta por WhatsApp ni por teléfono. Tampoco te va a pedir que transfieras a otra cuenta.</div>
+    </section>
+
+    <section class="tarjeta">
+        <h2>¿Necesitás ayuda?</h2>
+        <p class="mini">Escribinos por WhatsApp y te respondemos por el mismo chat.</p>
+        <div class="acciones">
+            <a class="btn btn--verde" href="https://wa.me/541160119516?text=Hola!%20Tengo%20una%20consulta%20sobre%20el%20pago." target="_blank" rel="noopener">Abrir WhatsApp</a>
+            <a class="btn btn--claro" href="index.html">Ver la carta</a>
+            <a class="btn btn--claro" href="https://github.com/nestorpineiro/el_ceibal/releases/latest/download/El_Ceibal_Cliente.apk" target="_blank" rel="noopener">Instalar la app</a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <span>El Ceibal · Mario Bravo 412, Almagro, CABA</span>
+        <span><a href="index.html">Carta</a> · <a href="privacidad.html">Privacidad</a> · <a href="https://wa.me/541160119516" target="_blank" rel="noopener">WhatsApp</a></span>
+    </div>
+</footer>
+
+<script>
+    function copiarAlias() {
+        const texto = document.getElementById("alias").textContent.trim();
+        const aviso = document.getElementById("copiado");
+        const listo = () => { if (aviso) aviso.textContent = "Alias copiado: " + texto; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(texto).then(listo).catch(() => copiarClasico(texto, listo));
+        } else {
+            copiarClasico(texto, listo);
+        }
+    }
+    function copiarClasico(texto, listo) {
+        try {
+            const ta = document.createElement("textarea");
+            ta.value = texto;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            listo();
+        } catch (e) {
+            alert("Copiá el alias a mano: " + texto);
+        }
+    }
+</script>
+</body>
+</html>
