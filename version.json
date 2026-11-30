@@ -1,6 +1,6 @@
 {
-  "versionCode": 6,
-  "versionName": "1.4.0",
+  "versionCode": 7,
+  "versionName": "1.4.1",
   "apk": "El_Ceibal_Cliente.apk",
-  "notas": "Carrito para armar el pedido, envío por WhatsApp con código y firma, transferencia al alias PALPA55 y comprobante por el mismo chat. La carta y las fotos se bajan de products.json; el APK no lleva imágenes."
+  "notas": "La app ya no instala otras apps. Si hay una versión nueva, avisa y abre el navegador para descargarla e instalarla. La carta, el carrito y la firma siguen igual."
 }
