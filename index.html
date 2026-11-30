@@ -143,7 +143,7 @@
                 <div class="horario">🕒 <span id="local-horario">Miércoles a lunes · 12:00 a 16:00 y 20:00 a 23:00</span></div>
                 <p id="local-cerrado">Martes cerrado</p>
                 <div class="fila">
-                    <a class="btn btn--claro" id="local-mapa" href="https://maps.google.com/?q=Mario+Bravo+412,+Almagro,+CABA" target="_blank" rel="noopener">Abrir mapa</a>
+                    <a class="btn btn--claro" id="local-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Mario+Bravo+412%2C+Almagro%2C+CABA" target="_blank" rel="noopener">Abrir mapa</a>
                     <a class="btn btn--claro" href="pago.html">Cómo pagar</a>
                     <a class="btn btn--verde" id="wa-local" href="https://wa.me/541160119516?text=Hola!%20Quiero%20hacer%20un%20pedido%20en%20El%20Ceibal." target="_blank" rel="noopener">Pedir por WhatsApp</a>
                 </div>
@@ -249,7 +249,7 @@
         if (telEl) { telEl.textContent = tel; telEl.href = "tel:" + tel.replace(/[^0-9+]/g, ""); }
         const consulta = encodeURIComponent(local.mapa || [local.direccion, local.barrio].filter(Boolean).join(", ") || "Mario Bravo 412, Almagro, CABA");
         const mapa = document.getElementById("local-mapa");
-        if (mapa) mapa.href = "https://maps.google.com/?q=" + consulta;
+        if (mapa) mapa.href = "https://www.google.com/maps/search/?api=1&query=" + consulta;
         const mensaje = "Hola! Quiero hacer un pedido en El Ceibal.";
         ["wa-header", "wa-hero", "wa-local", "wa-contacto"].forEach(id => {
             const el = document.getElementById(id);
