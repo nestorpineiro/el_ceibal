@@ -1,6 +1,6 @@
 {
-  "versionCode": 16,
-  "versionName": "1.4.10",
+  "versionCode": 17,
+  "versionName": "1.4.11",
   "apk": "El_Ceibal_Cliente.apk",
-  "notas": "Dirección opcional para retiro: se puede registrar sólo con nombre y móvil; para envío se exige calle, altura y barrio. Mantiene validación del móvil y aviso completo."
+  "notas": "Corrige el bloqueo en «Verificando versión» al reabrir la app: la comprobación se reinicia siempre y la tarea no queda zombie. Mantiene el registro, la carta, el carrito y el pedido firmado."
 }
