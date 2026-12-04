@@ -80,6 +80,34 @@
     .card .pedir{display:block;margin-top:4px;padding:6px 6px;border-radius:999px;background:var(--green);color:#fff;font-size:.72rem;font-weight:700;text-align:center}
     .card .pedir:hover{background:var(--green-dark)}
     .card .consultar{display:block;margin-top:6px;padding:7px 8px;border-radius:999px;border:1.5px solid var(--gold);color:var(--gold-dark);font-size:.76rem;font-weight:700;text-align:center}
+    .card .agregar{display:block;width:100%;margin-top:4px;padding:5px 6px;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green-dark);font-size:.66rem;font-weight:700;cursor:pointer}
+    .card .agregar:hover{background:var(--green);color:#fff}
+    .carrito-flotante{position:fixed;left:18px;bottom:18px;z-index:95;width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;border:none;display:none;align-items:center;justify-content:center;font-size:1.45rem;box-shadow:0 8px 20px rgba(182,62,42,.4);cursor:pointer}
+    .carrito-flotante.visible{display:flex}
+    .carrito-contador{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;border-radius:999px;background:#fff;color:var(--accent);font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--accent);padding:0 5px}
+    #carrito-fondo{position:fixed;inset:0;background:rgba(20,15,10,.6);display:none;align-items:flex-end;justify-content:center;z-index:100}
+    #carrito-fondo.abierto{display:flex}
+    .carrito-panel{background:var(--surface);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px 22px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+    @media(min-width:700px){#carrito-fondo{align-items:center}.carrito-panel{border-radius:22px}}
+    .carrito-cabecera{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+    .carrito-cabecera h2{font-family:var(--font-display);color:var(--green-dark);margin:0;font-size:1.25rem}
+    .carrito-cerrar{width:38px;height:38px;border-radius:50%;border:0;background:var(--surface-2);color:var(--text);font-size:1.05rem;font-weight:800;cursor:pointer}
+    .carrito-linea{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);padding:9px 0}
+    .carrito-linea .nom{flex:1;min-width:0}
+    .carrito-linea .nom strong{display:block;font-size:.88rem;line-height:1.25}
+    .carrito-linea .nom span{font-size:.74rem;color:var(--muted)}
+    .carrito-cant{display:flex;align-items:center;gap:3px;flex:0 0 auto}
+    .carrito-cant button{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);font-weight:900;font-size:.95rem;line-height:1;padding:0;cursor:pointer}
+    .carrito-total{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:1.05rem;margin:12px 0}
+    .carrito-total .monto{color:var(--accent);font-size:1.35rem}
+    .carrito-panel label{display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin:8px 0 3px}
+    .carrito-panel input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit;background:#fff;color:var(--text)}
+    .carrito-acciones{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+    .carrito-vacio{text-align:center;color:var(--muted);padding:26px 8px;font-size:.9rem}
+    .btn-claro{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text);font-weight:700;font-size:.86rem;cursor:pointer}
+    #cart-toast{position:fixed;left:50%;transform:translateX(-50%) translateY(12px);bottom:84px;background:var(--green-dark);color:#fff;padding:9px 15px;border-radius:999px;font-size:.82rem;opacity:0;pointer-events:none;transition:.25s;z-index:120;max-width:92vw;text-align:center}
+    #cart-toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+    body.carrito-abierto{overflow:hidden}
     .desc-fondo{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(20,15,10,.62)}
     .desc-fondo.abierto{display:flex}
     .desc-panel{position:relative;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--radius-lg);box-shadow:0 20px 50px rgba(0,0,0,.35);width:min(560px,100%);max-height:90vh;overflow:hidden}
@@ -116,7 +144,7 @@
     .error{text-align:center;padding:30px 12px;color:#9b1c1c;background:#fde8e8;border-radius:12px;margin:18px auto;max-width:640px}
     @media(min-width:760px){.nav{display:flex}.contacto{grid-template-columns:1fr 1fr}}
     @media print{
-        .header,.hero-acciones,.aviso,.nav,.acciones-header,.footer,.no-imprimir,.desc-fondo{display:none!important}
+        .header,.hero-acciones,.aviso,.nav,.acciones-header,.footer,.no-imprimir,.desc-fondo,.carrito-flotante,#carrito-fondo,#cart-toast{display:none!important}
         body{background:#fff}
         .hero{background:none;color:var(--green-dark);padding:8mm 0 4mm}
         .hero img{width:150px;box-shadow:none;border-radius:0}
@@ -222,6 +250,20 @@
     </div>
 </footer>
 
+<button id="carrito-flotante" class="carrito-flotante" type="button" aria-label="Ver mi pedido" aria-haspopup="dialog">
+    🛒<span id="carrito-contador" class="carrito-contador" hidden>0</span>
+</button>
+<div id="carrito-fondo" aria-hidden="true">
+    <div class="carrito-panel" role="dialog" aria-modal="true" aria-labelledby="carrito-titulo">
+        <div class="carrito-cabecera">
+            <h2 id="carrito-titulo">Tu pedido</h2>
+            <button id="carrito-cerrar" class="carrito-cerrar" type="button" aria-label="Cerrar pedido">✕</button>
+        </div>
+        <div id="carrito-cuerpo"></div>
+    </div>
+</div>
+<div id="cart-toast" role="status"></div>
+
 <div id="desc-fondo" class="desc-fondo" aria-hidden="true">
     <div class="desc-panel" role="dialog" aria-modal="true" aria-labelledby="desc-nombre">
         <button id="desc-cerrar" class="desc-cerrar" type="button" aria-label="Cerrar descripción">✕</button>
@@ -248,7 +290,11 @@
 <script>
     const APP_URL = "https://github.com/nestorpineiro/el_ceibal/releases/latest/download/El_Ceibal_Cliente.apk";
     const CLAVE_CACHE = "elceibal_web_menu";
+    const CLAVE_CARRITO = "elceibal_carrito_v1";
+    const CLAVE_CODIGO = "elceibal_codigo_v1";
     let datos = null;
+    let carrito = {};
+    let codigoCarrito = "";
 
     const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const srcSeguro = (u) => {
@@ -293,6 +339,148 @@
 
     function cantidadDe(id) {
         return cantidades.get(String(id)) || 1;
+    }
+
+    /* ---------- carrito ---------- */
+    function cargarCarrito() {
+        try { carrito = JSON.parse(localStorage.getItem(CLAVE_CARRITO) || "{}") || {}; } catch (e) { carrito = {}; }
+        try { codigoCarrito = localStorage.getItem(CLAVE_CODIGO) || ""; } catch (e) { codigoCarrito = ""; }
+        if (!codigoCarrito) { codigoCarrito = nuevoCodigo(); guardarCodigo(); }
+        actualizarCarritoUI();
+    }
+    function guardarCarrito() {
+        try { localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito)); } catch (e) { }
+        actualizarCarritoUI();
+    }
+    function guardarCodigo() { try { localStorage.setItem(CLAVE_CODIGO, codigoCarrito); } catch (e) { } }
+    function nuevoCodigo() { return "W-" + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+    function cantidadCarrito(id) { return Math.max(0, parseInt(carrito[String(id)], 10) || 0); }
+    function itemsCarrito() {
+        const productos = (datos && datos.products) || [];
+        return Object.keys(carrito).map(id => {
+            const p = productos.find(x => String(x.id) === String(id));
+            const q = cantidadCarrito(id);
+            return p && q ? { p, q } : null;
+        }).filter(Boolean);
+    }
+    function totalCarrito() {
+        return itemsCarrito().reduce((s, x) => s + x.q * Number(x.p.precioUnitario || 0), 0);
+    }
+    function unidadesCarrito() { return itemsCarrito().reduce((s, x) => s + x.q, 0); }
+    function campo(id) { const el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; }
+    function mensajeCarrito() {
+        const items = itemsCarrito();
+        if (!items.length) return "";
+        let m = "🛒 PEDIDO EL CEIBAL\nCódigo: " + codigoCarrito + "\n";
+        const nombre = campo("cart-nombre");
+        const tel = campo("cart-telefono");
+        if (nombre) m += "Cliente: " + nombre + "\n";
+        if (tel) m += "Teléfono: " + tel + "\n";
+        m += "\nDetalle\n";
+        m += items.map(x => "• " + x.q + " × " + x.p.name + " — " + formatoPesos(x.q * Number(x.p.precioUnitario || 0))).join("\n");
+        m += "\n\nTotal: " + formatoPesos(totalCarrito()) + "\nPago: a coordinar\n";
+        return m;
+    }
+    function actualizarEnlaceCarrito() {
+        const a = document.getElementById("carrito-enviar");
+        if (a) a.href = waLink(mensajeCarrito());
+    }
+    function actualizarCarritoUI() {
+        const btn = document.getElementById("carrito-flotante");
+        const cont = document.getElementById("carrito-contador");
+        const n = unidadesCarrito();
+        if (btn) btn.classList.toggle("visible", n > 0);
+        if (cont) { cont.textContent = n > 99 ? "99+" : String(n); cont.hidden = !n; }
+    }
+    function avisarCarrito(msg) {
+        const t = document.getElementById("cart-toast");
+        if (!t) return;
+        t.textContent = msg;
+        t.className = "visible";
+        clearTimeout(avisarCarrito.timer);
+        avisarCarrito.timer = setTimeout(() => { t.className = ""; }, 2600);
+    }
+    function agregarAlPedido(id) {
+        if (!datos) return;
+        const p = productosPorId(id);
+        if (!p) return;
+        const q = cantidadDe(id);
+        carrito[String(id)] = cantidadCarrito(id) + q;
+        cantidades.set(String(id), 1);
+        actualizarCantidadUI(id);
+        guardarCarrito();
+        avisarCarrito(p.name + " agregado. Llevás " + unidadesCarrito() + ".");
+    }
+    function productosPorId(id) {
+        return ((datos && datos.products) || []).find(p => String(p.id) === String(id)) || null;
+    }
+    function cambiarCarrito(id, delta) {
+        const n = cantidadCarrito(id) + Number(delta || 0);
+        if (n <= 0) delete carrito[String(id)]; else carrito[String(id)] = n;
+        guardarCarrito();
+        renderCarrito();
+    }
+    function renderCarrito() {
+        const cuerpo = document.getElementById("carrito-cuerpo");
+        if (!cuerpo) return;
+        const nombrePrev = campo("cart-nombre");
+        const telPrev = campo("cart-telefono");
+        const notasPrev = campo("cart-notas");
+        const items = itemsCarrito();
+        if (!items.length) {
+            cuerpo.innerHTML = '<div class="carrito-vacio">Tu pedido está vacío.<br><span style="font-size:.8rem">Agregá productos desde la carta.</span></div><div class="carrito-acciones"><button class="btn-claro" type="button" data-cart-cerrar>Cerrar</button></div>';
+            return;
+        }
+        cuerpo.innerHTML = items.map(x => `<div class="carrito-linea">
+            <div class="nom"><strong>${esc(x.p.name)}</strong><span>${formatoPesos(x.p.precioUnitario)} c/u</span></div>
+            <div class="carrito-cant">
+                <button type="button" data-cart-menos="${esc(x.p.id)}" aria-label="Quitar">−</button>
+                <span>${x.q}</span>
+                <button type="button" data-cart-mas="${esc(x.p.id)}" aria-label="Agregar">+</button>
+            </div>
+            <strong>${formatoPesos(x.q * Number(x.p.precioUnitario || 0))}</strong>
+        </div>`).join("") + `
+            <div class="carrito-total"><span>Total</span><span class="monto">${formatoPesos(totalCarrito())}</span></div>
+            <label>Tu nombre (opcional)</label><input id="cart-nombre" maxlength="60" autocomplete="name">
+            <label>WhatsApp (opcional)</label><input id="cart-telefono" maxlength="30" inputmode="tel" autocomplete="tel">
+            <label>Notas</label><input id="cart-notas" maxlength="120" placeholder="Retiro, hora, referencia…">
+            <p style="font-size:.78rem;color:var(--muted);margin:8px 0 0">El local confirma disponibilidad y total por WhatsApp. El pedido web no está firmado.</p>
+            <div class="carrito-acciones">
+                <button class="btn-claro" type="button" data-cart-vaciar>Vaciar</button>
+                <a id="carrito-enviar" class="btn" href="${waLink(mensajeCarrito())}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            </div>`;
+        const nombre = document.getElementById("cart-nombre");
+        const tel = document.getElementById("cart-telefono");
+        const notas = document.getElementById("cart-notas");
+        if (nombre) nombre.value = nombrePrev;
+        if (tel) tel.value = telPrev;
+        if (notas) notas.value = notasPrev;
+        actualizarEnlaceCarrito();
+    }
+    function abrirCarrito() {
+        const t = document.getElementById("cart-toast");
+        if (t) t.className = "";
+        renderCarrito();
+        const fondo = document.getElementById("carrito-fondo");
+        if (fondo) { fondo.classList.add("abierto"); fondo.setAttribute("aria-hidden", "false"); }
+        document.body.classList.add("carrito-abierto");
+        const c = document.getElementById("carrito-cerrar");
+        if (c) c.focus();
+    }
+    function cerrarCarrito() {
+        const fondo = document.getElementById("carrito-fondo");
+        if (!fondo) return;
+        fondo.classList.remove("abierto");
+        fondo.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("carrito-abierto");
+    }
+    function vaciarCarrito() {
+        if (!confirm("¿Vaciar el pedido?")) return;
+        carrito = {};
+        codigoCarrito = nuevoCodigo();
+        guardarCodigo();
+        guardarCarrito();
+        renderCarrito();
     }
 
     function pedirProducto(p, cantidad) {
@@ -349,7 +537,8 @@
                     <span class="n" data-cantidad="${esc(id)}" aria-live="polite" aria-label="Cantidad">${n}</span>
                     <button type="button" data-mas="${esc(id)}" aria-label="Agregar una unidad de ${esc(p.name)}">+</button>
                 </div>
-                <a class="pedir" data-pedir="${esc(id)}" href="${pedirProducto(p, n)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>`
+                <a class="pedir" data-pedir="${esc(id)}" href="${pedirProducto(p, n)}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+                <button class="agregar" type="button" data-agregar="${esc(id)}">+ Agregar al pedido</button>`
                 : `<a class="consultar" href="${consultarProducto(p)}" target="_blank" rel="noopener">Consultar</a>`}
             </div>
         </article>`;
@@ -445,6 +634,8 @@
             </section>`;
         }
         secciones.innerHTML = html || '<div class="cargando">La carta está vacía.</div>';
+        actualizarCarritoUI();
+        if (document.getElementById("carrito-fondo").classList.contains("abierto")) renderCarrito();
     }
 
     function mostrarError(msg) {
@@ -481,16 +672,31 @@
         if (menos) { cambiarCantidad(menos.dataset.menos, -1); return; }
         const mas = e.target.closest("[data-mas]");
         if (mas) { cambiarCantidad(mas.dataset.mas, 1); return; }
+        const agregar = e.target.closest("[data-agregar]");
+        if (agregar) { agregarAlPedido(agregar.dataset.agregar); return; }
+        if (e.target.closest("#carrito-flotante")) { abrirCarrito(); return; }
+        if (e.target.closest("#carrito-cerrar") || e.target.closest("[data-cart-cerrar]")) { cerrarCarrito(); return; }
+        if (e.target.id === "carrito-fondo") { cerrarCarrito(); return; }
+        const menosCart = e.target.closest("[data-cart-menos]");
+        if (menosCart) { cambiarCarrito(menosCart.dataset.cartMenos, -1); return; }
+        const masCart = e.target.closest("[data-cart-mas]");
+        if (masCart) { cambiarCarrito(masCart.dataset.cartMas, 1); return; }
+        if (e.target.closest("[data-cart-vaciar]")) { vaciarCarrito(); return; }
+    });
+
+    document.addEventListener("input", (e) => {
+        if (e.target.closest("#carrito-fondo")) actualizarEnlaceCarrito();
     });
     const fondoDesc = document.getElementById("desc-fondo");
     if (fondoDesc) fondoDesc.addEventListener("click", (e) => { if (e.target === fondoDesc) cerrarDescripcion(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarDescripcion(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { cerrarDescripcion(); cerrarCarrito(); } });
 
     // Si hay una copia guardada, se muestra al instante y después se actualiza.
     try {
         const cache = JSON.parse(localStorage.getItem(CLAVE_CACHE) || "null");
         if (menuValido(cache)) render(cache);
     } catch (e) { }
+    cargarCarrito();
     cargar();
 </script>
 </body>
